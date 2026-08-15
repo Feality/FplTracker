@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FplTracker.Api/FplTracker.Api.csproj" />
+    <Project Path="src/FplTracker.Core/FplTracker.Core.csproj" />
+    <Project Path="src/FplTracker.Infrastructure/FplTracker.Infrastructure.csproj" />
+  </Folder>
+</Solution>
