@@ -14,23 +14,23 @@ public class TeamDto
     public string ShortName { get; set; } = string.Empty;
 
     [JsonPropertyName("strength")]
-    public int Strength { get; set; }
+    public int? Strength { get; set; }
 
     [JsonPropertyName("strength_overall_home")]
-    public int StrengthOverallHome { get; set; }
+    public int? StrengthOverallHome { get; set; }
 
     [JsonPropertyName("strength_overall_away")]
-    public int StrengthOverallAway { get; set; }
+    public int? StrengthOverallAway { get; set; }
 
     [JsonPropertyName("strength_attack_home")]
-    public int StrengthAttackHome { get; set; }
+    public int? StrengthAttackHome { get; set; }
 
     [JsonPropertyName("strength_attack_away")]
-    public int StrengthAttackAway { get; set; }
+    public int? StrengthAttackAway { get; set; }
 
     [JsonPropertyName("strength_defence_home")]
-    public int StrengthDefenceHome { get; set; }
+    public int? StrengthDefenceHome { get; set; }
 
     [JsonPropertyName("strength_defence_away")]
-    public int StrengthDefenceAway { get; set; }
+    public int? StrengthDefenceAway { get; set; }
 }

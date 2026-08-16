@@ -1,8 +1,10 @@
+using System.Globalization;
 using FplTracker.Core.Entities;
 using FplTracker.Infrastructure.Data;
 using FplTracker.Infrastructure.ExternalServices.Fpl;
 using FplTracker.Infrastructure.ExternalServices.Fpl.Dtos;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace FplTracker.Infrastructure.Services;
 
@@ -35,32 +37,30 @@ public async Task SyncAllAsync(CancellationToken ct = default)
         {
             if (existingTeams.TryGetValue(dto.Id, out var team))
             {
-                team.Name = dto.Name;
-                team.ShortName = dto.ShortName;
-                team.Strength = dto.Strength;
-                team.StrengthOverallHome = dto.StrengthOverallHome;
-                team.StrengthOverallAway = dto.StrengthOverallAway;
-                team.StrengthAttackHome = dto.StrengthAttackHome;
-                team.StrengthAttackAway = dto.StrengthAttackAway;
-                team.StrengthDefenceHome = dto.StrengthDefenceHome;
-                team.StrengthDefenceAway = dto.StrengthDefenceAway;
+           team.Strength = dto.Strength ?? 0;
+            team.StrengthOverallHome = dto.StrengthOverallHome ?? 0;
+            team.StrengthOverallAway = dto.StrengthOverallAway ?? 0;
+            team.StrengthAttackHome = dto.StrengthAttackHome ?? 0;
+            team.StrengthAttackAway = dto.StrengthAttackAway ?? 0;
+            team.StrengthDefenceHome = dto.StrengthDefenceHome ?? 0;
+            team.StrengthDefenceAway = dto.StrengthDefenceAway ?? 0;
             }
   else
         {
             // Nowy Team -> stwórz encję i dodaj do kontekstu
-            var newTeam = new Team
-            {
-                Id = dto.Id,
-                Name = dto.Name,
-                ShortName = dto.ShortName,
-                Strength = dto.Strength,
-                StrengthOverallHome = dto.StrengthOverallHome,
-                StrengthOverallAway = dto.StrengthOverallAway,
-                StrengthAttackHome = dto.StrengthAttackHome,
-                StrengthAttackAway = dto.StrengthAttackAway,
-                StrengthDefenceHome = dto.StrengthDefenceHome,
-                StrengthDefenceAway = dto.StrengthDefenceAway
-            };
+           var newTeam = new Team
+{
+            Id = dto.Id,
+            Name = dto.Name,
+            ShortName = dto.ShortName,
+            Strength = dto.Strength ?? 0,
+            StrengthOverallHome = dto.StrengthOverallHome ?? 0,
+            StrengthOverallAway = dto.StrengthOverallAway ?? 0,
+            StrengthAttackHome = dto.StrengthAttackHome ?? 0,
+            StrengthAttackAway = dto.StrengthAttackAway ?? 0,
+            StrengthDefenceHome = dto.StrengthDefenceHome ?? 0,
+            StrengthDefenceAway = dto.StrengthDefenceAway ?? 0
+        };
             _dbContext.Teams.Add(newTeam);
         }
     }
@@ -107,10 +107,14 @@ private async Task SyncPlayersAsync(List<ElementDto> elementDtos, CancellationTo
     {
         // Bezpieczne parsowanie stringów na decimal - TryParse nie rzuca wyjątku
         // jeśli string jest pusty/null/dziwny, po prostu zwraca false i result=0
-        decimal.TryParse(dto.Form, out var form);
-        decimal.TryParse(dto.SelectedByPercent, out var selectedByPercent);
-        decimal.TryParse(dto.ExpectedGoals, out var expectedGoals);
-        decimal.TryParse(dto.ExpectedAssists, out var expectedAssists);
+ 
+
+// ...
+
+decimal.TryParse(dto.Form, NumberStyles.Any, CultureInfo.InvariantCulture, out var form);
+decimal.TryParse(dto.SelectedByPercent, NumberStyles.Any, CultureInfo.InvariantCulture, out var selectedByPercent);
+decimal.TryParse(dto.ExpectedGoals, NumberStyles.Any, CultureInfo.InvariantCulture, out var expectedGoals);
+decimal.TryParse(dto.ExpectedAssists, NumberStyles.Any, CultureInfo.InvariantCulture, out var expectedAssists);
 
         // element_type z API to int 1-4, nasz enum PlayerPosition ma te same wartości
         var position = (PlayerPosition)dto.ElementType;
